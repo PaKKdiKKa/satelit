@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Satelit — Terintegrasi Warehouse Arcadia</title>
+    <title>Satelit — Portal Terintegrasi Warehouse Arcadia</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter -->
@@ -489,6 +489,9 @@
 
     <script>
         // Daftar Aplikasi Default Warehouse Arcadia
+        // TEMPEL URL Web App Google Apps Script Anda di bawah ini setelah di-deploy:
+        const GOOGLE_SHEET_API_URL = '';
+
         const defaultApps = [
             {
                 id: 'wms-core',
@@ -567,6 +570,38 @@
         let activeCategory = 'Semua';
         let isAdmin = localStorage.getItem('satelit_is_admin') === 'true';
         let deleteTargetId = null;
+
+        // Ambil data terbaru dari Google Sheets (jika URL sudah diisi)
+        async function fetchAppsFromSheet() {
+            if (!GOOGLE_SHEET_API_URL) return;
+            try {
+                const res = await fetch(GOOGLE_SHEET_API_URL);
+                const result = await res.json();
+                if (Array.isArray(result) && result.length > 0) {
+                    apps = result;
+                    localStorage.setItem('satelit_arcadia_apps', JSON.stringify(apps));
+                    renderOrbitIcons();
+                    renderApps();
+                }
+            } catch (err) {
+                console.warn('Gagal memuat dari Google Sheets, menggunakan cache lokal:', err);
+            }
+        }
+
+        // Kirim aksi (create / update / delete) ke Google Sheets
+        async function syncToSheet(action, payload) {
+            if (!GOOGLE_SHEET_API_URL) return;
+            try {
+                await fetch(GOOGLE_SHEET_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action, data: payload })
+                });
+            } catch (err) {
+                console.warn('Gagal sinkron ke Google Sheets:', err);
+                showToast('Tersimpan lokal (gagal sinkron ke Google Sheets)');
+            }
+        }
 
         // Sinkronisasi UI berdasarkan status Admin
         function updateAdminUI() {
@@ -851,6 +886,7 @@
                 const idx = apps.findIndex(a => a.id === editId);
                 if (idx !== -1) {
                     apps[idx] = { ...apps[idx], ...appData };
+                    syncToSheet('update', apps[idx]);
                     showToast(`${appData.name} berhasil diperbarui!`);
                 }
             } else {
@@ -861,6 +897,7 @@
                     status: 'Aktif'
                 };
                 apps.push(newApp);
+                syncToSheet('create', newApp);
                 showToast(`${newApp.name} berhasil ditambahkan ke Satelit!`);
             }
 
@@ -892,8 +929,10 @@
         function confirmDeleteApp() {
             if (!isAdmin || !deleteTargetId) return;
             const app = apps.find(a => a.id === deleteTargetId);
+            const idToDelete = deleteTargetId;
             apps = apps.filter(a => a.id !== deleteTargetId);
             localStorage.setItem('satelit_arcadia_apps', JSON.stringify(apps));
+            syncToSheet('delete', { id: idToDelete });
             closeDeleteModal();
             renderOrbitIcons();
             renderApps();
@@ -936,6 +975,7 @@
             updateAdminUI();
             renderOrbitIcons();
             lucide.createIcons();
+            fetchAppsFromSheet();
         });
     </script>
 </body>
