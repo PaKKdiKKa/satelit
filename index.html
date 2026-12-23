@@ -169,6 +169,98 @@
             pointer-events: auto;
             animation: solar-counter 60s linear infinite;
         }
+
+        /* Animasi Pesawat Luar Angkasa Apollo terbang di belakang orbit */
+        @keyframes apollo-flight {
+            0% {
+                transform: translate(112vw, 108vh) rotate(-138deg) scale(0.95);
+                opacity: 0;
+            }
+            6% {
+                opacity: 0.92;
+            }
+            88% {
+                opacity: 0.92;
+            }
+            100% {
+                transform: translate(-18vw, -22vh) rotate(-138deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        @keyframes thruster-flicker {
+            0%, 100% { transform: scaleX(1); opacity: 0.9; }
+            50% { transform: scaleX(1.22); opacity: 1; }
+        }
+        @keyframes smoke-drift-1 {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0.55; }
+            100% { transform: translate(-26px, 4px) scale(2.2); opacity: 0; }
+        }
+        @keyframes smoke-drift-2 {
+            0% { transform: translate(0, 0) scale(0.45); opacity: 0.45; }
+            100% { transform: translate(-38px, -5px) scale(2.6); opacity: 0; }
+        }
+        .apollo-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            animation: apollo-flight 36s linear infinite;
+            will-change: transform, opacity;
+        }
+        .apollo-flame {
+            transform-origin: left center;
+            animation: thruster-flicker 0.25s ease-in-out infinite;
+        }
+        .apollo-smoke-trail {
+            position: absolute;
+            right: 92%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 240px;
+            height: 22px;
+            background: linear-gradient(to left, rgba(226, 232, 240, 0.5) 0%, rgba(186, 230, 253, 0.26) 35%, rgba(148, 163, 184, 0.08) 70%, transparent 100%);
+            filter: blur(6px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+        .apollo-puff {
+            position: absolute;
+            right: 94%;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            margin-top: -8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(241, 245, 249, 0.65) 0%, rgba(148, 163, 184, 0.22) 60%, transparent 100%);
+            filter: blur(3px);
+            pointer-events: none;
+        }
+        .apollo-puff-1 { animation: smoke-drift-1 2.2s ease-out infinite; }
+        .apollo-puff-2 { animation: smoke-drift-2 2.8s ease-out infinite 0.6s; }
+        .apollo-puff-3 { animation: smoke-drift-1 3.1s ease-out infinite 1.2s; }
+        .apollo-puff-4 { animation: smoke-drift-2 2.5s ease-out infinite 1.7s; }
+
+        /* Animasi Satelit melayang di kanan atas dekat orbit */
+        @keyframes satellite-float {
+            0%, 100% {
+                transform: translateY(0px) rotate(-18deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(-14deg);
+            }
+        }
+        @keyframes beacon-blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.25; transform: scale(0.8); }
+        }
+        .floating-satellite {
+            animation: satellite-float 7s ease-in-out infinite;
+        }
+        .satellite-beacon {
+            transform-origin: center;
+            animation: beacon-blink 1.8s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="bg-[#030712] text-slate-100 antialiased transition-colors duration-300">
@@ -227,6 +319,60 @@
         <!-- Lapisan Bintang Luar Angkasa -->
         <div class="starfield absolute inset-0 pointer-events-none"></div>
 
+        <!-- Pesawat Luar Angkasa Apollo (Terbang lambat di belakang orbit) -->
+        <div class="apollo-wrapper" aria-hidden="true">
+            <div class="relative flex items-center">
+                <!-- Jejak asap memudar perlahan saat menjauh -->
+                <div class="apollo-smoke-trail"></div>
+                <div class="apollo-puff apollo-puff-1"></div>
+                <div class="apollo-puff apollo-puff-2"></div>
+                <div class="apollo-puff apollo-puff-3"></div>
+                <div class="apollo-puff apollo-puff-4"></div>
+
+                <!-- Ilustrasi SVG Pesawat Apollo (mengarah ke kanan, diputar -42deg ke kiri atas) -->
+                <svg class="relative z-10 w-24 h-10 sm:w-28 sm:h-12 drop-shadow-[0_0_12px_rgba(147,197,253,0.45)]" viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Api Pendorong -->
+                    <ellipse class="apollo-flame" cx="18" cy="24" rx="14" ry="5.5" fill="url(#apolloFlameGrad)" />
+                    <!-- Nozel Mesin -->
+                    <path d="M26 19L19 16V32L26 29V19Z" fill="#475569" stroke="#94a3b8" stroke-width="0.8"/>
+                    <!-- Service Module (Badan Perak Apollo) -->
+                    <rect x="26" y="16" width="38" height="16" rx="1.5" fill="url(#apolloBodyGrad)" stroke="#cbd5e1" stroke-width="0.7"/>
+                    <!-- Panel Detail -->
+                    <line x1="36" y1="16" x2="36" y2="32" stroke="#64748b" stroke-width="0.8"/>
+                    <line x1="50" y1="16" x2="50" y2="32" stroke="#64748b" stroke-width="0.8"/>
+                    <rect x="40" y="21" width="6" height="6" rx="1" fill="#334155"/>
+                    <!-- Command Module (Kapsul Kerucut) -->
+                    <path d="M64 16L90 21.5V26.5L64 32V16Z" fill="url(#apolloCapsuleGrad)" stroke="#e2e8f0" stroke-width="0.7"/>
+                    <!-- Jendela Kapsul -->
+                    <circle cx="74" cy="22.5" r="1.8" fill="#38bdf8"/>
+                    <circle cx="74" cy="22.5" r="0.7" fill="#e0f2fe"/>
+                    <!-- Probe Docking Depan -->
+                    <rect x="90" y="22.6" width="8" height="2.8" rx="1" fill="#cbd5e1"/>
+                    <circle cx="99.5" cy="24" r="1.5" fill="#7dd3fc"/>
+                    <!-- Antena High-Gain Samping -->
+                    <path d="M31 16L27 9M27 9L23 11M27 9L30 12" stroke="#94a3b8" stroke-width="0.9" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="apolloBodyGrad" x1="26" y1="16" x2="26" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#f8fafc"/>
+                            <stop offset="0.5" stop-color="#cbd5e1"/>
+                            <stop offset="1" stop-color="#64748b"/>
+                        </linearGradient>
+                        <linearGradient id="apolloCapsuleGrad" x1="64" y1="16" x2="64" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ffffff"/>
+                            <stop offset="0.55" stop-color="#94a3b8"/>
+                            <stop offset="1" stop-color="#475569"/>
+                        </linearGradient>
+                        <radialGradient id="apolloFlameGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 24) rotate(180) scale(18 6)">
+                            <stop stop-color="#ffffff"/>
+                            <stop offset="0.35" stop-color="#7dd3fc"/>
+                            <stop offset="0.75" stop-color="#3b82f6" stop-opacity="0.7"/>
+                            <stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
         <!-- Subtle Nebula Glow Arcs -->
         <svg class="absolute bottom-0 left-0 w-full h-64 sm:h-96 pointer-events-none opacity-30" viewBox="0 0 1440 320" preserveAspectRatio="none">
             <path fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.35" d="M0,192L60,181.3C120,171,240,149,360,160C480,171,600,213,720,218.7C840,224,960,192,1080,165.3C1200,139,1320,117,1380,106.7L1440,96"></path>
@@ -256,6 +402,62 @@
                 
                 <!-- Partikel / Bintang Kecil Dekat Orbit -->
                 <div class="absolute w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff] top-10 left-16 animate-pulse"></div>
+
+                <!-- Satelit Luar Angkasa di Kanan Atas Dekat Orbit -->
+                <div class="floating-satellite absolute -top-2 right-0 sm:top-4 sm:right-2 md:top-6 md:right-0 z-10 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_0_16px_rgba(56,189,248,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Panel Surya Kiri -->
+                        <rect x="8" y="44" width="32" height="24" rx="2" fill="url(#solarPanelGrad)" stroke="#7dd3fc" stroke-width="1.2"/>
+                        <line x1="18.5" y1="44" x2="18.5" y2="68" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <line x1="29.5" y1="44" x2="29.5" y2="68" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <line x1="8" y1="56" x2="40" y2="56" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <!-- Lengan Kiri -->
+                        <rect x="40" y="53.5" width="8" height="5" fill="#94a3b8"/>
+
+                        <!-- Panel Surya Kanan -->
+                        <rect x="80" y="44" width="32" height="24" rx="2" fill="url(#solarPanelGrad)" stroke="#7dd3fc" stroke-width="1.2"/>
+                        <line x1="90.5" y1="44" x2="90.5" y2="68" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <line x1="101.5" y1="44" x2="101.5" y2="68" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <line x1="80" y1="56" x2="112" y2="56" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
+                        <!-- Lengan Kanan -->
+                        <rect x="72" y="53.5" width="8" height="5" fill="#94a3b8"/>
+
+                        <!-- Badan Utama Satelit -->
+                        <rect x="48" y="38" width="24" height="36" rx="4" fill="url(#satBodyGrad)" stroke="#e2e8f0" stroke-width="1.2"/>
+                        <rect x="52" y="44" width="16" height="8" rx="1.5" fill="#1e293b" stroke="#64748b" stroke-width="0.8"/>
+                        <line x1="48" y1="60" x2="72" y2="60" stroke="#94a3b8" stroke-width="1"/>
+                        <!-- Lampu Sinyal Berkedip -->
+                        <circle class="satellite-beacon" cx="60" cy="48" r="2.2" fill="#38bdf8"/>
+
+                        <!-- Antena Parabola Bawah -->
+                        <line x1="60" y1="74" x2="60" y2="82" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M48 82C48 89 53.5 93 60 93C66.5 93 72 89 72 82H48Z" fill="url(#dishGrad)" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="60" y1="93" x2="60" y2="99" stroke="#e2e8f0" stroke-width="1.2"/>
+                        <circle class="satellite-beacon" cx="60" cy="100" r="1.8" fill="#7dd3fc"/>
+
+                        <!-- Antena Atas -->
+                        <line x1="60" y1="38" x2="60" y2="26" stroke="#cbd5e1" stroke-width="1.4"/>
+                        <circle cx="60" cy="24" r="2.2" fill="#f8fafc"/>
+
+                        <defs>
+                            <linearGradient id="solarPanelGrad" x1="0" y1="44" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#1d4ed8"/>
+                                <stop offset="0.5" stop-color="#2563eb"/>
+                                <stop offset="1" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="satBodyGrad" x1="48" y1="38" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f8fafc"/>
+                                <stop offset="0.5" stop-color="#cbd5e1"/>
+                                <stop offset="1" stop-color="#64748b"/>
+                            </linearGradient>
+                            <linearGradient id="dishGrad" x1="48" y1="82" x2="72" y2="93" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#e2e8f0"/>
+                                <stop offset="1" stop-color="#64748b"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
                 <!-- Central Hub Core (Arcadia Core Putih Bersih dengan Glow Luar Angkasa) -->
                 <div class="relative z-20 w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-white shadow-[0_0_50px_rgba(59,130,246,0.55),0_0_100px_rgba(56,189,248,0.28)] flex flex-col items-center justify-center text-center p-3">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-brand-600 flex items-center justify-center text-brand-600 mb-1.5">
