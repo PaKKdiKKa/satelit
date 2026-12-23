@@ -373,16 +373,16 @@
                 <input type="hidden" id="editAppId" value="">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Nama Aplikasi</label>
-                    <input type="text" id="appName" required placeholder="Contoh: WMS Inbound Arcadia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="text" id="appName" required placeholder="Contoh: WMS Inbound Arcadia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Deskripsi Singkat</label>
-                    <input type="text" id="appDesc" required placeholder="Contoh: Pencatatan barang masuk & QR scan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="text" id="appDesc" required placeholder="Contoh: Pencatatan barang masuk & QR scan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Kategori</label>
-                        <select id="appCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <select id="appCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                             <option value="Operasional">Operasional</option>
                             <option value="Inventory">Inventory</option>
                             <option value="Logistik">Logistik</option>
@@ -391,7 +391,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Warna Ikon</label>
-                        <select id="appColor" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <select id="appColor" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                             <option value="bg-indigo-600">Ungu Indigo</option>
                             <option value="bg-orange-500">Oranye</option>
                             <option value="bg-blue-600">Biru</option>
@@ -402,8 +402,27 @@
                     </div>
                 </div>
                 <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Ikon / Logo Planet</label>
+                    <select id="appIcon" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="layout-grid">Grid / Dashboard</option>
+                        <option value="package-plus">Paket Inbound</option>
+                        <option value="bar-chart-3">Grafik / Analitik</option>
+                        <option value="ticket-check">Tiket / Outbound</option>
+                        <option value="clipboard-check">Clipboard / Opname</option>
+                        <option value="truck">Truk / Armada</option>
+                        <option value="users">Pengguna / Tim</option>
+                        <option value="grid-3x3">Denah / Rak</option>
+                        <option value="boxes">Stok / Gudang</option>
+                        <option value="qr-code">QR / Scanner</option>
+                        <option value="globe">Web / Global</option>
+                        <option value="shield-check">Keamanan / Admin</option>
+                        <option value="database">Database / Data</option>
+                        <option value="rocket">Peluncur / Cepat</option>
+                    </select>
+                </div>
+                <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">URL Aplikasi Web</label>
-                    <input type="url" id="appUrl" placeholder="https://wms.arcadia.co.id" value="https://" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="url" id="appUrl" placeholder="https://wms.arcadia.co.id" value="https://" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
 
                 <div class="pt-3 flex items-center justify-end gap-3">
@@ -434,16 +453,15 @@
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
                 Masuk untuk mengelola (tambah, edit, hapus) aplikasi di portal Satelit.
-                <span class="block mt-1 font-medium text-brand-600 dark:text-brand-400"></span>
             </p>
             <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Username</label>
-                    <input type="text" id="loginUsername" required placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="text" id="loginUsername" required placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Password</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <p id="loginError" class="hidden text-xs font-semibold text-red-600 dark:text-red-400">Username atau password salah!</p>
                 <div class="pt-2 flex items-center justify-end gap-2">
@@ -678,20 +696,13 @@
             showToast('Anda telah keluar dari mode Admin.');
         }
 
-        // Inisialisasi Icon Orbit di Landing Page (5 Ikon Kotak Membulat seperti referensi, dengan nuansa luar angkasa)
+        // Inisialisasi Icon Orbit di Landing Page (Dinamis mengikuti semua aplikasi di Dashboard)
         function renderOrbitIcons() {
             const container = document.getElementById('orbitIconsLayer');
             if (!container) return;
             container.innerHTML = '';
 
-            // 5 posisi simetris membentuk pentagon pada cincin terluar (80% -> radius 40%)
-            const orbitApps = [
-                { icon: 'ticket-check', color: 'bg-blue-600', label: 'Outbound & Packing' },
-                { icon: 'clipboard-check', color: 'bg-amber-700', label: 'Stock Opname' },
-                { icon: 'truck', color: 'bg-teal-600', label: 'Fleet & Armada' },
-                { icon: 'package-plus', color: 'bg-indigo-600', label: 'WMS Inbound' },
-                { icon: 'bar-chart-3', color: 'bg-orange-500', label: 'Arcadia Analytics' }
-            ];
+            if (apps.length === 0) return;
 
             // Wrapper yang berputar perlahan bersama
             const spinWrapper = document.createElement('div');
@@ -699,15 +710,16 @@
 
             const radiusPercent = 40; // Setengah dari 80% agar tepat di atas cincin terluar
 
-            orbitApps.forEach((item, i) => {
-                const matchedApp = apps.find(a => a.icon === item.icon) || apps[i % apps.length];
-                const appLabel = matchedApp ? matchedApp.name : item.label;
-                const appUrl = matchedApp ? matchedApp.url : '#';
-
-                const angleDeg = (360 / orbitApps.length) * i - 90;
+            apps.forEach((app, i) => {
+                const angleDeg = (360 / apps.length) * i - 90;
                 const angleRad = (angleDeg * Math.PI) / 180;
                 const x = 50 + radiusPercent * Math.cos(angleRad);
                 const y = 50 + radiusPercent * Math.sin(angleRad);
+
+                const appLabel = app.name || 'Aplikasi';
+                const appUrl = app.url || '#';
+                const appColor = app.color || 'bg-brand-600';
+                const appIcon = app.icon || 'layout-grid';
 
                 const node = document.createElement('div');
                 node.className = 'orbit-item-counter group cursor-pointer';
@@ -716,8 +728,8 @@
 
                 node.innerHTML = `
                     <div class="flex flex-col items-center" title="${appLabel}" onclick="launchApp('${appLabel.replace(/'/g, "\\'")}', '${appUrl}')">
-                        <div class="w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full ${item.color} planet-sphere text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                            <i data-lucide="${item.icon}" class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow"></i>
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full ${appColor} planet-sphere text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                            <i data-lucide="${appIcon}" class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow"></i>
                         </div>
                     </div>
                 `;
@@ -837,6 +849,7 @@
             document.getElementById('modalTitle').textContent = 'Tambah Aplikasi ke Satelit';
             document.getElementById('saveAppBtn').textContent = 'Simpan Aplikasi';
             document.getElementById('addAppForm').reset();
+            document.getElementById('appIcon').value = 'layout-grid';
             const modal = document.getElementById('addAppModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -854,6 +867,7 @@
             document.getElementById('appDesc').value = app.desc;
             document.getElementById('appCategory').value = app.category;
             document.getElementById('appColor').value = app.color;
+            document.getElementById('appIcon').value = app.icon || 'layout-grid';
             document.getElementById('appUrl').value = app.url;
 
             const modal = document.getElementById('addAppModal');
@@ -879,6 +893,7 @@
                 desc: document.getElementById('appDesc').value.trim(),
                 category: document.getElementById('appCategory').value,
                 color: document.getElementById('appColor').value,
+                icon: document.getElementById('appIcon').value || 'layout-grid',
                 url: document.getElementById('appUrl').value.trim()
             };
 
@@ -893,7 +908,6 @@
                 const newApp = {
                     id: 'app-' + Date.now(),
                     ...appData,
-                    icon: 'layout-grid',
                     status: 'Aktif'
                 };
                 apps.push(newApp);
