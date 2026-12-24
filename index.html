@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Satelit — Portal Terintegrasi Warehouse Arcadia</title>
+    <!-- Open Graph / Preview saat link dibagikan -->
+    <meta property="og:title" content="Satelit — Portal Terintegrasi Warehouse Arcadia">
+    <meta property="og:description" content="Akses Inbound, Inventory WMS, Outbound, Stock Opname, Tracking Armada, dan aplikasi Warehouse Arcadia dalam satu portal.">
+    <meta property="og:type" content="video.other">
+    <meta property="og:url" content="https://satelit-silk.vercel.app/">
+    <meta property="og:video" content="https://satelit-silk.vercel.app/Screen.mp4">
+    <meta property="og:video:secure_url" content="https://satelit-silk.vercel.app/Screen.mp4">
+    <meta property="og:video:type" content="video/mp4">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter -->
@@ -911,6 +919,10 @@
         // Simpan pengaturan musik ke Google Sheets untuk semua user
         async function saveMusicSettingToCloud() {
             const urlInput = document.getElementById('musicUrlInput').value.trim();
+            if (!urlInput && customMusicObjectUrl) {
+                showToast('File dari perangkat lokal tidak bisa dibagikan ke user lain. Masukkan Link Audio (MP3) publik terlebih dahulu!');
+                return;
+            }
             if (urlInput) {
                 customMusicUrl = urlInput;
                 customMusicName = urlInput.split('/').pop().split('?')[0] || 'Musik Kustom (URL)';
