@@ -267,12 +267,12 @@
 
     <!-- Navbar Header -->
     <header class="sticky top-0 z-40 w-full bg-slate-950/75 backdrop-blur-xl border-b border-sky-400/15 transition-colors">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
             <!-- Logo Brand -->
-            <a href="#" onclick="showView('landing')" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/30 group-hover:scale-105 transition-transform">
+            <a href="#" onclick="showView('landing')" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/30 group-hover:scale-105 transition-transform">
                     <!-- Icon Satelit SVG -->
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M4.93 4.93a10 10 0 0 1 14.14 0"></path>
                         <path d="M19.07 19.07a10 10 0 0 1-14.14 0"></path>
@@ -280,13 +280,13 @@
                         <path d="M15.54 15.54a5 5 0 0 1-7.08 0"></path>
                     </svg>
                 </div>
-                <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">Satelit</span>
+                <span class="text-lg sm:text-2xl font-bold tracking-tight text-white">Satelit</span>
             </a>
 
             <!-- Right Actions -->
-            <div class="flex items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
                 <!-- Badge Bendera Indonesia -->
-                <div class="hidden sm:flex items-center justify-center w-8 h-6 rounded border border-white/20 overflow-hidden shadow-sm" title="Bahasa Indonesia">
+                <div class="hidden md:flex items-center justify-center w-8 h-6 rounded border border-white/20 overflow-hidden shadow-sm" title="Bahasa Indonesia">
                     <svg viewBox="0 0 3 2" class="w-full h-full object-cover">
                         <rect width="3" height="1" fill="#E11D48"/>
                         <rect y="1" width="3" height="1" fill="#FFFFFF"/>
@@ -295,31 +295,31 @@
 
                 <!-- Theme Toggle Button -->
                 <button id="themeToggle" onclick="toggleTheme()" class="p-2 sm:p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors" title="Ganti Tema">
-                    <i data-lucide="monitor" class="w-5 h-5" id="themeIcon"></i>
+                    <i data-lucide="monitor" class="w-4 h-4 sm:w-5 sm:h-5" id="themeIcon"></i>
                 </button>
 
                 <!-- Tombol Musik Luar Angkasa -->
                 <div class="inline-flex items-stretch h-9 sm:h-10 rounded-full border border-sky-400/25 bg-white/5 overflow-hidden">
-                    <button id="musicToggleBtn" onclick="toggleSpaceMusic()" class="flex items-center gap-1.5 pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 text-xs sm:text-sm font-semibold text-sky-100 hover:bg-white/10 transition-all" title="Putar / Matikan Musik">
+                    <button id="musicToggleBtn" onclick="toggleSpaceMusic()" class="flex items-center gap-1.5 pl-2.5 pr-2 sm:pl-3.5 sm:pr-3 text-xs sm:text-sm font-semibold text-sky-100 hover:bg-white/10 transition-all" title="Putar / Matikan Musik">
                         <i data-lucide="volume-x" class="w-4 h-4 text-sky-300 shrink-0" id="musicIcon"></i>
                         <span class="hidden sm:inline leading-none" id="musicLabel">Musik</span>
                     </button>
                     <div class="w-px bg-sky-400/25 my-2"></div>
-                    <button onclick="openMusicModal()" class="flex items-center justify-center px-2.5 sm:px-3 text-sky-200 hover:bg-white/10 hover:text-white transition-all" title="Pilih Musik Sendiri">
-                        <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <button onclick="openMusicModal()" class="flex items-center justify-center px-2 sm:px-3 text-sky-200 hover:bg-white/10 hover:text-white transition-all" title="Pilih Musik Sendiri">
+                        <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                     </button>
                 </div>
 
                 <!-- Tombol Admin Login / Status -->
-                <button id="adminAuthBtn" onclick="handleAdminAuthClick()" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-sky-400/25 bg-white/5 text-sky-100 hover:bg-white/10 transition-all">
-                    <i data-lucide="shield" class="w-4 h-4 text-sky-400"></i>
-                    <span id="adminAuthLabel">Admin</span>
+                <button id="adminAuthBtn" onclick="handleAdminAuthClick()" class="flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-4 rounded-full text-xs sm:text-sm font-semibold border border-sky-400/25 bg-white/5 text-sky-100 hover:bg-white/10 transition-all">
+                    <i data-lucide="shield" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                    <span id="adminAuthLabel" class="hidden sm:inline">Admin</span>
                 </button>
 
                 <!-- Tombol Dashboard -->
-                <button onclick="showView('dashboard')" class="flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm transition-all shadow-md shadow-brand-600/30 active:scale-95">
-                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                    <span>Dashboard</span>
+                <button onclick="showView('dashboard')" class="flex items-center justify-center gap-1.5 sm:gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold h-9 sm:h-10 px-3 sm:px-5 rounded-full text-xs sm:text-sm transition-all shadow-md shadow-brand-600/30 active:scale-95">
+                    <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden xs:inline sm:inline">Dashboard</span>
                 </button>
             </div>
         </div>
@@ -392,32 +392,32 @@
         </svg>
 
         <!-- Hero Section -->
-        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-6 text-center">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-white mb-5 drop-shadow-[0_0_24px_rgba(59,130,246,0.35)]">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 md:pt-16 pb-4 sm:pb-6 text-center">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] text-white mb-4 sm:mb-5 drop-shadow-[0_0_24px_rgba(59,130,246,0.35)]">
                 Satu Satelit. <span class="text-sky-400">Semua</span><br>
                 <span class="text-brand-400">Gudang Arcadia.</span>
             </h1>
             
-            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+            <p class="text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-10 px-2">
                 Akses Inbound, Inventory WMS, Outbound, Stock Opname, Tracking Armada, dan aplikasi Warehouse Arcadia lainnya cukup dengan satu akun yang aman dan terintegrasi.
             </p>
 
-            <button onclick="showView('dashboard')" class="btn-brand-shadow inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-8 py-4 rounded-full text-base transition-all active:scale-95">
+            <button onclick="showView('dashboard')" class="btn-brand-shadow inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base transition-all active:scale-95">
                 <span>Buka Dashboard</span>
-                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </button>
         </div>
 
         <!-- Orbital Visualization Section (Tata Surya Arcadia) -->
-        <div class="relative z-10 w-full flex items-center justify-center py-8 sm:py-12 overflow-hidden">
-            <div class="orbit-container relative w-[340px] h-[340px] sm:w-[560px] sm:h-[560px] md:w-[660px] md:h-[660px] flex items-center justify-center">
+        <div class="relative z-10 w-full flex items-center justify-center py-6 sm:py-10 md:py-12 px-2 overflow-hidden">
+            <div class="orbit-container relative w-[92vw] max-w-[360px] aspect-square sm:max-w-[540px] md:max-w-[640px] flex items-center justify-center">
                 
                 <!-- Partikel / Bintang Kecil Dekat Orbit -->
-                <div class="absolute w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff] top-10 left-16 animate-pulse"></div>
+                <div class="absolute w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff] top-8 left-12 sm:top-10 sm:left-16 animate-pulse"></div>
 
                 <!-- Satelit Luar Angkasa di Kanan Atas Dekat Orbit -->
-                <div class="floating-satellite absolute -top-2 right-0 sm:top-4 sm:right-2 md:top-6 md:right-0 z-10 pointer-events-none select-none" aria-hidden="true">
-                    <svg class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_0_16px_rgba(56,189,248,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div class="floating-satellite absolute -top-4 right-0 sm:top-2 sm:right-2 md:top-6 md:right-0 z-10 pointer-events-none select-none" aria-hidden="true">
+                    <svg class="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_0_16px_rgba(56,189,248,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <!-- Panel Surya Kiri -->
                         <rect x="8" y="44" width="32" height="24" rx="2" fill="url(#solarPanelGrad)" stroke="#7dd3fc" stroke-width="1.2"/>
                         <line x1="18.5" y1="44" x2="18.5" y2="68" stroke="#bae6fd" stroke-width="0.8" stroke-opacity="0.7"/>
@@ -471,14 +471,14 @@
                 </div>
 
                 <!-- Central Hub Core (Arcadia Core Putih Bersih dengan Glow Luar Angkasa) -->
-                <div class="relative z-20 w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-white shadow-[0_0_50px_rgba(59,130,246,0.55),0_0_100px_rgba(56,189,248,0.28)] flex flex-col items-center justify-center text-center p-3">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-brand-600 flex items-center justify-center text-brand-600 mb-1.5">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="relative z-20 w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-white shadow-[0_0_50px_rgba(59,130,246,0.55),0_0_100px_rgba(56,189,248,0.28)] flex flex-col items-center justify-center text-center p-2 sm:p-3">
+                    <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-brand-600 flex items-center justify-center text-brand-600 mb-1 sm:mb-1.5">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="2.5"></circle>
                             <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
                         </svg>
                     </div>
-                    <span class="text-[9px] sm:text-[10px] font-extrabold tracking-[0.16em] text-brand-600 uppercase">Arcadia Core</span>
+                    <span class="text-[8px] sm:text-[10px] font-extrabold tracking-[0.14em] sm:tracking-[0.16em] text-brand-600 uppercase leading-tight">Arcadia Core</span>
                 </div>
 
                 <!-- 3 Cincin Orbit Konsentris -->
@@ -574,8 +574,8 @@
         </div>
     </section>
     <!-- MODAL: TAMBAH / EDIT APLIKASI -->
-    <div id="addAppModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+    <div id="addAppModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 my-auto shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-5">
                 <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Aplikasi ke Satelit</h3>
                 <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg">
@@ -712,8 +712,8 @@
     </div>
 
     <!-- MODAL: PENGATURAN MUSIK KUSTOM -->
-    <div id="musicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+    <div id="musicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 my-auto shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
@@ -753,12 +753,16 @@
                             Pakai
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Gunakan link langsung ke file audio (.mp3/.wav/.ogg). File lokal berlaku selama tab belum di-refresh.</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Gunakan link langsung ke file audio (.mp3/.wav/.ogg). Klik <b>Simpan ke Semua User</b> agar semua pengunjung mendengar musik yang sama.</p>
                 </div>
 
-                <div class="pt-2 flex items-center justify-end">
+                <div class="pt-2 flex items-center justify-end gap-2">
                     <button onclick="closeMusicModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                         Tutup
+                    </button>
+                    <button onclick="saveMusicSettingToCloud()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-600/20 transition-all inline-flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Simpan ke Semua User</span>
                     </button>
                 </div>
             </div>
@@ -769,16 +773,16 @@
     <audio id="customAudioPlayer" loop preload="auto"></audio>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
-            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-emerald-600"></i>
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 sm:px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-medium max-w-sm sm:max-w-md mx-auto sm:mx-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 text-emerald-400 dark:text-emerald-600"></i>
             <span id="toastMessage">Berhasil membuka aplikasi</span>
         </div>
     </div>
 
     <script>
         // URL Web App Google Apps Script Anda
-        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbz3z2NXVaU5N4CvzNlUrU8dwrCZQlDKTs_QxTLhCQUP-prI4LuEG19bbV2YO138l0NS/exec';
+        const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbycERdj3M05BeQULv3eHh7tWTIyfRsEFRE5halOVpM-G8fqK_34J7O7T-aT0OLs374F/exec';
 
         // Daftar Aplikasi Default Warehouse Arcadia
         const defaultApps = [
@@ -850,6 +854,20 @@
         let isAdmin = localStorage.getItem('satelit_is_admin') === 'true';
         let deleteTargetId = null;
 
+        // State Musik Luar Angkasa & Musik Kustom
+        let audioCtx = null;
+        let masterGain = null;
+        let spaceOscillators = [];
+        let twinkleInterval = null;
+        let isMusicPlaying = false;
+        let customMusicObjectUrl = null;
+        let customMusicUrl = localStorage.getItem('satelit_custom_music_url') || '';
+        let customMusicName = localStorage.getItem('satelit_custom_music_name') || '';
+
+        function getActiveCustomSrc() {
+            return customMusicObjectUrl || customMusicUrl || '';
+        }
+
         // Ambil data terbaru dari Google Sheets saat halaman dimuat
         async function fetchAppsFromSheet() {
             if (!GOOGLE_SHEET_API_URL) return;
@@ -867,18 +885,51 @@
             }
         }
 
-        // Ambient Space Music (Web Audio API — tanpa file eksternal) & Musik Kustom
-        let audioCtx = null;
-        let masterGain = null;
-        let spaceOscillators = [];
-        let twinkleInterval = null;
-        let isMusicPlaying = false;
-        let customMusicUrl = localStorage.getItem('satelit_custom_music_url') || '';
-        let customMusicName = localStorage.getItem('satelit_custom_music_name') || '';
-        let customMusicObjectUrl = null;
+        // Ambil pengaturan musik global dari Google Sheets agar semua user sama
+        async function fetchMusicFromSheet() {
+            if (!GOOGLE_SHEET_API_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SHEET_API_URL}?type=settings`);
+                const data = await res.json();
+                if (data && data.musicUrl !== undefined) {
+                    customMusicUrl = data.musicUrl || '';
+                    customMusicName = data.musicName || (customMusicUrl ? 'Musik Kustom (URL)' : '');
+                    if (customMusicUrl) {
+                        localStorage.setItem('satelit_custom_music_url', customMusicUrl);
+                        localStorage.setItem('satelit_custom_music_name', customMusicName);
+                    } else {
+                        localStorage.removeItem('satelit_custom_music_url');
+                        localStorage.removeItem('satelit_custom_music_name');
+                    }
+                    updateCurrentMusicLabel();
+                }
+            } catch (err) {
+                console.warn('Menggunakan pengaturan musik lokal:', err);
+            }
+        }
 
-        function getActiveCustomSrc() {
-            return customMusicObjectUrl || customMusicUrl || '';
+        // Simpan pengaturan musik ke Google Sheets untuk semua user
+        async function saveMusicSettingToCloud() {
+            const urlInput = document.getElementById('musicUrlInput').value.trim();
+            if (urlInput) {
+                customMusicUrl = urlInput;
+                customMusicName = urlInput.split('/').pop().split('?')[0] || 'Musik Kustom (URL)';
+            }
+            if (customMusicUrl) {
+                localStorage.setItem('satelit_custom_music_url', customMusicUrl);
+                localStorage.setItem('satelit_custom_music_name', customMusicName);
+            } else {
+                localStorage.removeItem('satelit_custom_music_url');
+                localStorage.removeItem('satelit_custom_music_name');
+            }
+            updateCurrentMusicLabel();
+
+            await syncToSheet('saveMusic', {
+                musicUrl: customMusicUrl,
+                musicName: customMusicName
+            });
+            showToast('Pengaturan musik berhasil disimpan untuk semua pengunjung!');
+            closeMusicModal();
         }
 
         function updateCurrentMusicLabel() {
@@ -1483,8 +1534,10 @@
             }
             updateAdminUI();
             renderOrbitIcons();
+            updateCurrentMusicLabel();
             lucide.createIcons();
             fetchAppsFromSheet();
+            fetchMusicFromSheet();
         });
     </script>
 </body>
