@@ -298,6 +298,18 @@
                     <i data-lucide="monitor" class="w-5 h-5" id="themeIcon"></i>
                 </button>
 
+                <!-- Tombol Musik Luar Angkasa -->
+                <div class="inline-flex items-stretch h-9 sm:h-10 rounded-full border border-sky-400/25 bg-white/5 overflow-hidden">
+                    <button id="musicToggleBtn" onclick="toggleSpaceMusic()" class="flex items-center gap-1.5 pl-3 pr-2.5 sm:pl-3.5 sm:pr-3 text-xs sm:text-sm font-semibold text-sky-100 hover:bg-white/10 transition-all" title="Putar / Matikan Musik">
+                        <i data-lucide="volume-x" class="w-4 h-4 text-sky-300 shrink-0" id="musicIcon"></i>
+                        <span class="hidden sm:inline leading-none" id="musicLabel">Musik</span>
+                    </button>
+                    <div class="w-px bg-sky-400/25 my-2"></div>
+                    <button onclick="openMusicModal()" class="flex items-center justify-center px-2.5 sm:px-3 text-sky-200 hover:bg-white/10 hover:text-white transition-all" title="Pilih Musik Sendiri">
+                        <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    </button>
+                </div>
+
                 <!-- Tombol Admin Login / Status -->
                 <button id="adminAuthBtn" onclick="handleAdminAuthClick()" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-sky-400/25 bg-white/5 text-sky-100 hover:bg-white/10 transition-all">
                     <i data-lucide="shield" class="w-4 h-4 text-sky-400"></i>
@@ -699,6 +711,63 @@
         </div>
     </div>
 
+    <!-- MODAL: PENGATURAN MUSIK KUSTOM -->
+    <div id="musicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                        <i data-lucide="music" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pengaturan Musik</h3>
+                </div>
+                <button onclick="closeMusicModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Status Musik Saat Ini -->
+                <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-semibold uppercase text-slate-500 dark:text-slate-400">Sumber Aktif</p>
+                        <p id="currentMusicSource" class="text-sm font-semibold text-slate-900 dark:text-white truncate">Ambient Luar Angkasa (Bawaan)</p>
+                    </div>
+                    <button onclick="resetToDefaultMusic()" class="shrink-0 text-xs font-semibold text-brand-600 dark:text-sky-400 hover:underline">
+                        Reset Bawaan
+                    </button>
+                </div>
+
+                <!-- Upload File Audio Lokal -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Unggah File Audio (MP3 / WAV / OGG)</label>
+                    <input type="file" id="musicFileInput" accept="audio/*" onchange="handleMusicFileUpload(event)" class="w-full text-xs text-slate-700 dark:text-slate-200 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-600 file:text-white hover:file:bg-brand-700 cursor-pointer bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-1.5">
+                </div>
+
+                <!-- Input URL MP3 -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1.5">Atau Masukkan Link Audio (MP3)</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="musicUrlInput" placeholder="https://contoh.com/lagu.mp3" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button onclick="saveMusicUrl()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shrink-0">
+                            Pakai
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Gunakan link langsung ke file audio (.mp3/.wav/.ogg). File lokal berlaku selama tab belum di-refresh.</p>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end">
+                    <button onclick="closeMusicModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elemen Audio Kustom -->
+    <audio id="customAudioPlayer" loop preload="auto"></audio>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
         <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
@@ -708,10 +777,10 @@
     </div>
 
     <script>
-        // Daftar Aplikasi Default Warehouse Arcadia
-        // TEMPEL URL Web App Google Apps Script Anda di bawah ini setelah di-deploy:
+        // URL Web App Google Apps Script Anda
         const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbz3z2NXVaU5N4CvzNlUrU8dwrCZQlDKTs_QxTLhCQUP-prI4LuEG19bbV2YO138l0NS/exec';
 
+        // Daftar Aplikasi Default Warehouse Arcadia
         const defaultApps = [
             {
                 id: 'wms-core',
@@ -772,39 +841,237 @@
                 icon: 'users',
                 url: '#hr',
                 status: 'Aktif'
-            },
-            {
-                id: 'rack-map',
-                name: 'Denah Rak 2D',
-                desc: 'Visualisasi kapasitas zona penyimpanan Cold & Dry.',
-                category: 'Inventory',
-                color: 'bg-stone-600',
-                icon: 'grid-3x3',
-                url: '#rack-map',
-                status: 'Aktif'
             }
         ];
 
-        // Load dari localStorage atau pakai default
+        // State Aplikasi
         let apps = JSON.parse(localStorage.getItem('satelit_arcadia_apps')) || defaultApps;
         let activeCategory = 'Semua';
         let isAdmin = localStorage.getItem('satelit_is_admin') === 'true';
         let deleteTargetId = null;
 
-        // Ambil data terbaru dari Google Sheets (jika URL sudah diisi)
+        // Ambil data terbaru dari Google Sheets saat halaman dimuat
         async function fetchAppsFromSheet() {
             if (!GOOGLE_SHEET_API_URL) return;
             try {
                 const res = await fetch(GOOGLE_SHEET_API_URL);
-                const result = await res.json();
-                if (Array.isArray(result) && result.length > 0) {
-                    apps = result;
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    apps = data;
                     localStorage.setItem('satelit_arcadia_apps', JSON.stringify(apps));
                     renderOrbitIcons();
                     renderApps();
                 }
             } catch (err) {
-                console.warn('Gagal memuat dari Google Sheets, menggunakan cache lokal:', err);
+                console.warn('Menggunakan data lokal (gagal memuat Google Sheets):', err);
+            }
+        }
+
+        // Ambient Space Music (Web Audio API — tanpa file eksternal) & Musik Kustom
+        let audioCtx = null;
+        let masterGain = null;
+        let spaceOscillators = [];
+        let twinkleInterval = null;
+        let isMusicPlaying = false;
+        let customMusicUrl = localStorage.getItem('satelit_custom_music_url') || '';
+        let customMusicName = localStorage.getItem('satelit_custom_music_name') || '';
+        let customMusicObjectUrl = null;
+
+        function getActiveCustomSrc() {
+            return customMusicObjectUrl || customMusicUrl || '';
+        }
+
+        function updateCurrentMusicLabel() {
+            const labelEl = document.getElementById('currentMusicSource');
+            if (!labelEl) return;
+            if (customMusicObjectUrl || customMusicUrl) {
+                labelEl.textContent = customMusicName || 'Musik Kustom (URL)';
+            } else {
+                labelEl.textContent = 'Ambient Luar Angkasa (Bawaan)';
+            }
+        }
+
+        function openMusicModal() {
+            const modal = document.getElementById('musicModal');
+            document.getElementById('musicUrlInput').value = customMusicUrl;
+            updateCurrentMusicLabel();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeMusicModal() {
+            const modal = document.getElementById('musicModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleMusicFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (customMusicObjectUrl) {
+                URL.revokeObjectURL(customMusicObjectUrl);
+            }
+            customMusicObjectUrl = URL.createObjectURL(file);
+            customMusicName = file.name;
+            updateCurrentMusicLabel();
+            stopSpaceMusic(true);
+            startSpaceMusic();
+            showToast(`Memutar musik: ${file.name}`);
+        }
+
+        function saveMusicUrl() {
+            const url = document.getElementById('musicUrlInput').value.trim();
+            if (!url) return;
+            if (customMusicObjectUrl) {
+                URL.revokeObjectURL(customMusicObjectUrl);
+                customMusicObjectUrl = null;
+            }
+            customMusicUrl = url;
+            customMusicName = url.split('/').pop().split('?')[0] || 'Musik Kustom (URL)';
+            localStorage.setItem('satelit_custom_music_url', customMusicUrl);
+            localStorage.setItem('satelit_custom_music_name', customMusicName);
+            updateCurrentMusicLabel();
+            stopSpaceMusic(true);
+            startSpaceMusic();
+            showToast('Link musik kustom berhasil disimpan & diputar!');
+        }
+
+        function resetToDefaultMusic() {
+            if (customMusicObjectUrl) {
+                URL.revokeObjectURL(customMusicObjectUrl);
+                customMusicObjectUrl = null;
+            }
+            customMusicUrl = '';
+            customMusicName = '';
+            localStorage.removeItem('satelit_custom_music_url');
+            localStorage.removeItem('satelit_custom_music_name');
+            document.getElementById('musicUrlInput').value = '';
+            document.getElementById('musicFileInput').value = '';
+            updateCurrentMusicLabel();
+            const player = document.getElementById('customAudioPlayer');
+            if (player) {
+                player.pause();
+                player.src = '';
+            }
+            if (isMusicPlaying) {
+                stopSpaceMusic(true);
+                startSpaceMusic();
+            }
+            showToast('Kembali ke musik Ambient Luar Angkasa.');
+        }
+
+        function startSpaceMusic() {
+            const customSrc = getActiveCustomSrc();
+            if (customSrc) {
+                const player = document.getElementById('customAudioPlayer');
+                if (player) {
+                    if (player.src !== customSrc) {
+                        player.src = customSrc;
+                    }
+                    player.volume = 0.6;
+                    player.play().then(() => {
+                        isMusicPlaying = true;
+                        updateMusicUI();
+                        showToast(`Memutar: ${customMusicName || 'Musik Kustom'} 🎵`);
+                    }).catch(() => {
+                        isMusicPlaying = false;
+                        updateMusicUI();
+                        showToast('Gagal memutar URL audio. Pastikan link langsung ke file MP3/WAV.');
+                    });
+                    return;
+                }
+            }
+
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 2.5);
+
+            // Lowpass filter agar suara terasa hangat & dalam seperti luar angkasa
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+            filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+            masterGain.connect(filter);
+            filter.connect(audioCtx.destination);
+
+            // Lapisan pad drone chord luar angkasa (Cmaj9 / dreamy ambient)
+            const freqs = [65.41, 98.00, 130.81, 164.81, 196.00];
+            spaceOscillators = freqs.map((f, idx) => {
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+                // Efek detune lembut agar suara terasa luas (stereo-like shimmer)
+                osc.detune.setValueAtTime((idx - 2) * 5, audioCtx.currentTime);
+                oscGain.gain.setValueAtTime(idx === 0 ? 0.35 : 0.14, audioCtx.currentTime);
+
+                osc.connect(oscGain);
+                oscGain.connect(masterGain);
+                osc.start();
+                return osc;
+            });
+
+            // Nada kilau bintang lembut yang muncul sesekali
+            const sparkleNotes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1174.66];
+            twinkleInterval = setInterval(() => {
+                if (!isMusicPlaying || !audioCtx) return;
+                const note = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(note, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.035, audioCtx.currentTime + 0.4);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.2);
+
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 3.5);
+            }, 2600);
+
+            isMusicPlaying = true;
+            updateMusicUI();
+            showToast('Musik luar angkasa diputar ✨');
+        }
+
+        function stopSpaceMusic(silent = false) {
+            isMusicPlaying = false;
+            const player = document.getElementById('customAudioPlayer');
+            if (player) {
+                player.pause();
+            }
+            if (twinkleInterval) {
+                clearInterval(twinkleInterval);
+                twinkleInterval = null;
+            }
+            if (masterGain && audioCtx) {
+                const now = audioCtx.currentTime;
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setValueAtTime(masterGain.gain.value || 0.1, now);
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+            }
+            setTimeout(() => {
+                spaceOscillators.forEach(osc => {
+                    try { osc.stop(); osc.disconnect(); } catch (e) {}
+                });
+                spaceOscillators = [];
+            }, 1100);
+            updateMusicUI();
+            if (!silent) {
+                showToast('Musik dimatikan.');
             }
         }
 
@@ -1179,6 +1446,32 @@
             localStorage.setItem('satelit_theme', isDark ? 'dark' : 'light');
             const icon = document.getElementById('themeIcon');
             icon.setAttribute('data-lucide', isDark ? 'sun' : 'monitor');
+            lucide.createIcons();
+        }
+
+        function toggleSpaceMusic() {
+            if (isMusicPlaying) {
+                stopSpaceMusic();
+            } else {
+                startSpaceMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const btn = document.getElementById('musicToggleBtn');
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+            if (!btn || !icon) return;
+
+            if (isMusicPlaying) {
+                btn.classList.add('border-sky-400/60', 'bg-sky-500/20', 'shadow-[0_0_16px_rgba(56,189,248,0.35)]');
+                icon.setAttribute('data-lucide', 'volume-2');
+                if (label) label.textContent = 'Musik ON';
+            } else {
+                btn.classList.remove('border-sky-400/60', 'bg-sky-500/20', 'shadow-[0_0_16px_rgba(56,189,248,0.35)]');
+                icon.setAttribute('data-lucide', 'volume-x');
+                if (label) label.textContent = 'Musik';
+            }
             lucide.createIcons();
         }
 
